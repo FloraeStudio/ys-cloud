@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { HERO_SLIDES as slides } from '@/lib/content'
@@ -60,9 +60,9 @@ export function HeroSlider() {
               <div className="absolute inset-0 bg-linear-to-t from-navy/90 via-navy/35 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
                 <p className="max-w-lg text-base leading-relaxed font-bold drop-shadow-sm sm:text-xl sm:leading-relaxed">{s.text}</p>
-                <p className="mt-3 flex items-center gap-2 text-xs text-slate-200 sm:text-sm"><span className="font-extrabold text-white">{s.name}</span><span className="text-white/40">・</span><span>{s.topic}</span><span className="ml-auto inline-flex shrink-0 items-center gap-1 font-extrabold text-kintone">看實作劇場<ArrowRight className="size-3.5" aria-hidden /></span></p>
+                <p className="mt-3 flex items-center gap-2 text-xs text-slate-200 sm:text-sm"><span className="font-extrabold text-white">{s.name}</span><span className="text-white/40">・</span><span>{s.topic}</span></p>
               </div>
-              <Link href={`/cases/${s.slug}`} draggable={false} tabIndex={i === index ? 0 : -1} aria-label={`${s.name}：看實作劇場`} onClick={(e) => { if (swiped.current) e.preventDefault() }} className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-kintone" />
+              <Link href={`/cases/${s.slug}`} draggable={false} tabIndex={i === index ? 0 : -1} aria-label={`${s.name}：查看成功案例`} onClick={(e) => { if (swiped.current) e.preventDefault() }} className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-kintone" />
             </article>
           ))}
         </div>

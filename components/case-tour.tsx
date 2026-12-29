@@ -6,7 +6,7 @@ import type { Case } from '@/lib/cases'
 
 const STATUS = { done: 'bg-emerald-50 text-emerald-700', now: 'bg-kintone-soft text-navy', wait: 'bg-slate-100 text-slate-600' }
 
-export function CaseTour({ app }: { app: Case['app'] }) {
+export function CaseTour({ app }: { app: NonNullable<Case['app']> }) {
   const [n, setN] = useState(0)
   const spot = (i: number, pos: string) => (
     <button type="button" onClick={() => setN(i)} aria-label={`查看重點 ${i + 1}：${app.notes[i].title}`} aria-pressed={n === i}

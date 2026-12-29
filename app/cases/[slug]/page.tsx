@@ -2,8 +2,10 @@ import { ArrowLeft, ArrowRight, Check, Wrench } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { CaseScreens } from '@/components/case-screens'
 import { CaseTour } from '@/components/case-tour'
 import { ContactLink } from '@/components/contact-modal'
+import { ReviewDemo } from '@/components/review-demo'
 import { CASES } from '@/lib/cases'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -99,14 +101,33 @@ export default async function CasePage({ params }: Props) {
 
       <section className={`${section} bg-white`}>
         <div className="wrap">
-          <Head no="02" en="Interactive Tour" title="互動式 kintone 畫面導覽">點選畫面上的黃色編號，查看每一處的設計重點。畫面與資料均為示意。</Head>
-          <CaseTour app={c.app} />
+          {c.demo === 'review' && (
+            <>
+              <Head no="02" en="Hands-on Demo" title="換您操作：完成一份年度考核">從同仁自評到董事長核准，三個步驟走一遍。人名、目標與計分方式均為示意。</Head>
+              <ReviewDemo caseName={c.short} />
+            </>
+          )}
+          {c.app && (
+            <>
+              <Head no="02" en="Interactive Tour" title="互動式 kintone 畫面導覽">點選畫面上的黃色編號，查看每一處的設計重點。畫面與資料均為示意。</Head>
+              <CaseTour app={c.app} />
+            </>
+          )}
         </div>
       </section>
 
+      {c.screens && (
+        <section className={`${section} bg-white`}>
+          <div className="wrap">
+            <Head no="03" en="Real Screens" title={`${c.short}的實際畫面`}>客戶日常使用的 kintone 系統，個人與客戶資料已遮蔽。</Head>
+            <CaseScreens screens={c.screens} />
+          </div>
+        </section>
+      )}
+
       <section className={`${section} bg-surface`}>
         <div className="wrap">
-          <Head no="03" en="Workflow Comparison" title="Before / After 流程對比" />
+          <Head no={c.screens ? '04' : '03'} en="Workflow Comparison" title="Before / After 流程對比" />
           <div className="grid items-stretch gap-6 md:grid-cols-2">
             <div className="rounded-3xl border border-crimson/25 bg-crimson-soft/70 p-7 sm:p-8">
               <p className="mb-6 flex items-center justify-between gap-2"><span className="rounded-full bg-crimson px-3.5 py-1 text-xs font-extrabold text-white">BEFORE 導入前</span><span className="text-xs font-bold text-crimson">耗時、易漏、難追蹤</span></p>
