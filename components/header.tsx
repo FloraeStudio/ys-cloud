@@ -13,12 +13,13 @@ export function Header() {
   const close = () => setOpen(false)
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/85 shadow-xs backdrop-blur-md" onKeyDown={(e) => e.key === 'Escape' && close()}>
-      <div className="wrap flex h-16 items-center justify-between gap-4 sm:h-20">
-        <Link href="/" onClick={close} className="group flex shrink-0 items-center gap-3">
-          <img src="/logo-full.svg" alt="Y's Consulting Group" width={59} height={68} className="h-[54px] w-auto sm:h-[68px]" />
-          <span className="font-black text-navy transition-colors group-hover:text-crimson">
-            <span className="block text-lg leading-none tracking-[0.06em] sm:text-[22px]">{SITE_NAME}</span>
-            <span className="mt-1.5 block text-sm leading-none font-extrabold tracking-[0.06em] sm:text-[17px]">{SITE_NAME_EN}</span>
+      <div className="wrap flex h-16 items-center justify-between gap-4 sm:h-20 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <Link href="/" onClick={close} className="group flex shrink-0 items-center gap-3 sm:gap-3.5 lg:justify-self-start">
+          <img src="/logo-mark.svg" alt="" width={43} height={48} className="h-10 w-auto sm:h-12" />
+          <span className="h-7 w-px bg-slate-300 sm:h-8" aria-hidden="true" />
+          <span>
+            <span className="block text-lg leading-none font-black tracking-[0.08em] text-navy transition-colors group-hover:text-crimson sm:text-xl">{SITE_NAME}</span>
+            <span className="mt-1.5 block text-[11px] leading-none font-bold tracking-[0.25em] text-slate-500 sm:text-[12.5px]">{SITE_NAME_EN}</span>
           </span>
         </Link>
 
@@ -29,8 +30,8 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
-          <ContactLink className="btn btn-navy !hidden !px-5 !py-2.5 sm:!inline-flex">預約免費諮詢<ArrowRight className="size-4" aria-hidden /></ContactLink>
+        <div className="flex items-center gap-2.5 lg:justify-self-end">
+          <ContactLink className="btn btn-navy !hidden !px-5 !py-2.5 !shadow-none sm:!inline-flex">預約免費諮詢<ArrowRight className="size-4" aria-hidden /></ContactLink>
           <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? '關閉選單' : '開啟選單'} className="rounded-xl border border-slate-200 bg-surface p-2.5 text-navy transition-colors hover:bg-slate-100 lg:hidden">
             {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
           </button>

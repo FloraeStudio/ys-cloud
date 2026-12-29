@@ -11,15 +11,15 @@ export const MODULES = [
 ]
 
 /**
- * 首頁成功案例輪播。更換照片：將檔案放入 public/cases/，
- * 再把 image 改為 '/cases/檔名.jpg'（建議 1600×1000 以上）。
+ * 首頁成功案例輪播。換成客戶照片：將檔案放入 public/cases/，
+ * 把該則的 image 改為 '/cases/檔名.jpg'，並刪除 stock: true（「照片為情境示意」即不再顯示）。
  */
 const photo = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=85`
-export const HERO_SLIDES = [
-  { name: '台灣前川', topic: '績效考核', image: photo('1581091226825-a6a2a5aee158'), text: '全公司年度考核原本需要 2 週，導入 kintone 後 30 分鐘即可完成。' },
-  { name: 'DAIWA', topic: '月報製作', image: photo('1556742049-0cfed4f6a45d'), text: '每月製作報告原本要花半天，導入 kintone 後縮短至 10 分鐘以內。' },
-  { name: '強力貿易', topic: '進出貨管理', image: photo('1586528116311-ad8dd3c8310d'), text: '採購、訂單與庫存不再手工彙整，營業報告打開就能看到最新數字。' },
-  { name: '達暉資訊', topic: '客戶與專案管理', image: photo('1552664730-d307ca884978'), text: '上百家客戶與專案資料即時查詢，為部門省下 65% 的時間成本。' },
+export const HERO_SLIDES: { name: string; topic: string; image: string; stock?: boolean; text: string }[] = [
+  { name: '台灣前川', topic: '績效考核', image: photo('1581091226825-a6a2a5aee158'), stock: true, text: '全公司年度考核原本需要 2 週，導入 kintone 後 30 分鐘即可完成。' },
+  { name: 'DAIWA', topic: '月報製作', image: photo('1556742049-0cfed4f6a45d'), stock: true, text: '每月製作報告原本要花半天，導入 kintone 後縮短至 10 分鐘以內。' },
+  { name: '強力貿易', topic: '進出貨管理', image: photo('1586528116311-ad8dd3c8310d'), stock: true, text: '採購、訂單與庫存不再手工彙整，營業報告打開就能看到最新數字。' },
+  { name: '達暉資訊', topic: '客戶與專案管理', image: photo('1552664730-d307ca884978'), stock: true, text: '上百家客戶與專案資料即時查詢，為部門省下 65% 的時間成本。' },
 ]
 
 export const CLIENTS = ['TOTO', 'DAIWA', '台灣大日本印刷', '台灣前川', '強力貿易', '達暉資訊', '寶傑企業']

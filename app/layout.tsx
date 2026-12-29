@@ -19,7 +19,7 @@ const jsonLd = {
   name: COMPANY.legalName,
   alternateName: [SITE_NAME, SITE_NAME_EN],
   url: SITE_URL,
-  logo: `${SITE_URL}/logo-mark.svg`,
+  logo: `${SITE_URL}/logo-full.svg`,
   telephone: '+886-2-2381-9711',
   foundingDate: '2022-08',
   address: { '@type': 'PostalAddress', postalCode: '100', addressLocality: '台北市中正區', streetAddress: '襄陽路 9 號 8 樓', addressCountry: 'TW' },

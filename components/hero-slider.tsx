@@ -68,7 +68,7 @@ export function HeroSlider() {
       <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-slate-200"><div ref={bar} className="h-full rounded-full bg-kintone" style={{ width: 0 }} /></div>
       <div className="mt-2.5 flex items-center justify-between text-xs text-slate-500">
         <button type="button" onClick={() => go(1)} className="inline-flex items-center gap-1.5 font-semibold transition-colors hover:text-navy"><span className="size-1.5 rounded-full bg-kintone" />下一則：{next.name}（{next.topic}）</button>
-        <span className="text-[11px] font-medium">{paused ? '已暫停' : '照片為情境示意'}</span>
+        <span className="text-[11px] font-medium">{paused ? '已暫停' : slides[index].stock && '照片為情境示意'}</span>
       </div>
     </section>
   )
