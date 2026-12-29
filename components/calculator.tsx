@@ -1,7 +1,7 @@
 'use client'
 
-import Link from 'next/link'
 import { useState } from 'react'
+import { ContactLink } from './contact-modal'
 import { KINTONE, MODULES } from '@/lib/content'
 
 const { minUsers: MIN, maxUsers: MAX, pricePerUser: PRICE } = KINTONE
@@ -12,8 +12,6 @@ export function Calculator() {
   const [yearly, setYearly] = useState(false)
   const [mods, setMods] = useState<string[]>([MODULES[0].id])
   const total = users * PRICE * (yearly ? 12 : 1)
-  const q = new URLSearchParams({ product: 'kintone', users: String(users) })
-  if (mods.length) q.set('mods', mods.join(','))
 
   return (
     <div className="flex h-full flex-col justify-between bg-white p-6 sm:p-10">
@@ -64,7 +62,7 @@ export function Calculator() {
           <p className="mt-0.5 text-2xl font-black tabular-nums sm:text-3xl">NT$ {total.toLocaleString('en-US')}</p>
           <p className="mt-1 text-[11px] text-slate-300">每人每月 NT$ {PRICE}，合約一年{mods.length > 0 && `；${mods.length} 項選配另行報價`}</p>
         </div>
-        <Link href={`/contact?${q}`} className="shrink-0 rounded-xl bg-kintone px-5 py-3 text-center text-sm font-extrabold text-navy shadow-yellow transition-all hover:bg-kintone-hover">以此試算結果預約諮詢</Link>
+        <ContactLink preset={{ product: 'kintone', users, mods }} className="shrink-0 rounded-xl bg-kintone px-5 py-3 text-center text-sm font-extrabold text-navy shadow-yellow transition-all hover:bg-kintone-hover">以此試算結果預約諮詢</ContactLink>
       </div>
     </div>
   )

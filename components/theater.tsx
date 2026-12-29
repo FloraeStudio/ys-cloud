@@ -1,7 +1,7 @@
 'use client'
 
-import Link from 'next/link'
 import { useRef, useState } from 'react'
+import { ContactLink } from './contact-modal'
 import { Face, WindowBar } from './ui'
 
 type Line = ['dai' | 'ou', string]
@@ -60,7 +60,7 @@ export function Theater() {
         <span className="text-sm font-bold tabular-nums">{n + 1} / {scenes.length}</span>
         {n < scenes.length - 1
           ? <button type="button" onClick={() => go(n + 1)} className="btn btn-sun cursor-pointer">下一話</button>
-          : <Link href="/contact?product=kintone" className="btn btn-sun">申請試用</Link>}
+          : <ContactLink preset={{ product: 'kintone' }} className="btn btn-sun">申請試用</ContactLink>}
       </div>
     </div>
   )

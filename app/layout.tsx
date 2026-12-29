@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import { ContactProvider } from '@/components/contact-modal'
 import { Footer } from '@/components/footer'
 import { Header } from '@/components/header'
 import { ALLOW_INDEXING, COMPANY, SITE_DESC, SITE_NAME, SITE_NAME_EN, SITE_URL } from '@/lib/site'
@@ -30,9 +31,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="zh-Hant-TW" data-scroll-behavior="smooth">
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-3">跳至主要內容</a>
+        <ContactProvider>
         <Header />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
+        </ContactProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

@@ -6,11 +6,11 @@ export type ContactState = { ok?: boolean; error?: string; fields?: Record<strin
 
 // 同一執行個體內的簡易限流；正式上線前建議改用共用儲存空間或 Vercel Firewall
 const hits = new Map<string, number[]>()
-const LIMITS: Record<string, number> = { name: 50, company: 100, email: 200, tel: 30, product: 100, message: 2000 }
+const LIMITS: Record<string, number> = { name: 50, company: 100, email: 200, product: 100, message: 2000 }
 const FAIL = '目前無法送出，請來電 02-2381-9711，由專人為您服務。'
 
 export async function sendContact(_: ContactState, form: FormData): Promise<ContactState> {
-  const fields = Object.fromEntries(Object.entries(LIMITS).map(([k, max]) => [k, String(form.get(k) ?? '').trim().slice(0, max)]))
+  const fields = Object.fromEntries(Object.entries(LIMITS).map(([k, max]) => [k, form.getAll(k).map(String).join('、').trim().slice(0, max)]))
   if (form.get('website')) return { ok: true } // 機器人陷阱欄位
 
   const invalid = ['name', 'company'].filter((k) => !fields[k])
@@ -38,7 +38,7 @@ export async function sendContact(_: ContactState, form: FormData): Promise<Cont
         to: CONTACT_EMAIL.split(',').map((s) => s.trim()),
         reply_to: fields.email,
         subject: `【網站諮詢】${fields.company.replace(/[\r\n]+/g, ' ')}`,
-        text: `姓名：${fields.name}\n公司：${fields.company}\nEmail：${fields.email}\n電話：${fields.tel || '未填'}\n產品：${fields.product || '未選'}\n\n${fields.message || '（未填寫需求說明）'}`,
+        text: `姓名：${fields.name}\n公司：${fields.company}\nEmail：${fields.email}\n產品：${fields.product || '未選'}\n\n${fields.message || '（未填寫需求說明）'}`,
       }),
       signal: AbortSignal.timeout(10_000),
     })

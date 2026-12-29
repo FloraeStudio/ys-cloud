@@ -1,7 +1,7 @@
 import { ArrowRight, Building2, Check, ClipboardCheck, Smartphone } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { Calculator } from '@/components/calculator'
+import { ContactLink } from '@/components/contact-modal'
 import { PageHead } from '@/components/ui'
 
 export const metadata: Metadata = { title: '產品與方案', description: 'kintone 標準版每人每月 NT$525（未稅），最少 5 人。另提供 LINE WORKS、Garoon 與人事評價雲端系統導入服務。' }
@@ -49,7 +49,7 @@ export default function Products() {
                 <h2 className="text-3xl font-black">LINE WORKS</h2>
                 <p className={text}>保留熟悉的 LINE 介面，補齊企業必備的資安權限、組織通訊錄、已讀名單追蹤與雲端硬碟，公私徹底分流。</p>
               </div>
-              <Link href="/contact?product=lineworks" className={cta}>洽詢 LINE WORKS<ArrowRight className="size-4" aria-hidden /></Link>
+              <ContactLink preset={{ product: 'lineworks' }} className={cta}>洽詢 LINE WORKS<ArrowRight className="size-4" aria-hidden /></ContactLink>
             </article>
             <article id="garoon" className={card}>
               <div>
@@ -57,7 +57,7 @@ export default function Products() {
                 <h2 className="text-3xl font-black">Garoon</h2>
                 <p className={text}>適合部門較多的企業，集中管理全員佈告欄、主管行程與多層級電子簽核。每人每年 NT$ 4,560（未稅），最少 10 人。</p>
               </div>
-              <Link href="/contact?product=garoon" className={cta}>規劃 Garoon 藍圖<ArrowRight className="size-4" aria-hidden /></Link>
+              <ContactLink preset={{ product: 'garoon' }} className={cta}>規劃 Garoon 藍圖<ArrowRight className="size-4" aria-hidden /></ContactLink>
             </article>
           </div>
 
@@ -67,7 +67,7 @@ export default function Products() {
               <h2 className="text-3xl font-black">人事評價雲端系統</h2>
               <p className={text}>從人事制度規劃、建立到實際運用的一站式服務，支援評價表分發、多人同時評價與目標管理（MBO）。</p>
             </div>
-            <Link href="/contact?product=hr" className={`${cta} shrink-0 lg:mt-0 lg:self-center`}>洽詢人事評價<ArrowRight className="size-4" aria-hidden /></Link>
+            <ContactLink preset={{ product: 'hr' }} className={`${cta} shrink-0 lg:mt-0 lg:self-center`}>洽詢人事評價<ArrowRight className="size-4" aria-hidden /></ContactLink>
           </article>
         </div>
       </section>
