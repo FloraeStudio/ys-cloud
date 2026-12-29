@@ -104,7 +104,7 @@ export const CASES: Case[] = [
     slug: 'islandtek', company: '銓智科技有限公司', short: '銓智科技',
     tags: ['#CRM與專案整合', '#快速上線與跨國協作'], impact: '整合 5 大系統',
     hook: 'CRM、工程、進銷存、庫存與行政表單，一次打通台灣、崑山與泰國', pain: '多套獨立系統與跨國資訊不同步',
-    image: photo('1581091226825-a6a2a5aee158'),
+    image: '/cases/islandtek.jpg',
     acts: {
       before: { scene: '跨國據點連線', text: 'ERP、進銷存與工程系統由不同廠商開發，同一筆資料要重複輸入。崑山同仁還得透過 VPN 連回台灣，速度受限。' },
       solution: { title: '五大系統，共用一個資料庫', text: '先移轉 ERP、進銷存、工程與 CRM，再製作行政表單。資料輸入一次，各部門都能使用。' },
