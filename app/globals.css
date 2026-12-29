@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import "@fontsource-variable/noto-sans-tc/index.css";
+
+@theme {
+  --font-sans: "Noto Sans TC Variable", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --color-navy: #11275a;
+  --color-navy-dark: #0a1838;
+  --color-navy-light: #1e3a7a;
+  --color-crimson: #b31b42;
+  --color-sun: #ffbf00;
+  --color-sun-soft: #fff6d9;
+  --color-mist: #f3f6fb;
+  --color-line: #dbe2ee;
+  --color-ink: #33415f;
+}
+
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+body { color: var(--color-ink); background: #fff; line-break: strict; }
+h1, h2, h3 { color: var(--color-navy); text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--color-sun); outline-offset: 3px; }
+.on-dark h1, .on-dark h2, .on-dark h3 { color: #fff; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center rounded-full px-7 text-[15px] font-bold transition-colors; }
+  .btn-navy { @apply bg-navy text-white hover:bg-crimson; }
+  .btn-sun { @apply bg-sun text-navy hover:bg-[#ffd04d]; }
+  .link { @apply font-bold text-navy underline decoration-sun decoration-2 underline-offset-4 hover:decoration-4; }
+  .h2 { @apply text-[1.75rem] leading-snug font-black sm:text-4xl sm:leading-snug; }
+  .marker { background: linear-gradient(transparent 62%, var(--color-sun) 62%, var(--color-sun) 92%, transparent 92%); padding: 0 .12em; margin: 0 -.12em; }
+  .deep { background: linear-gradient(100deg, var(--color-navy-dark), var(--color-navy) 55%, #27509e); color: #d5dff2; }
+  .window { @apply overflow-hidden rounded-xl bg-white text-navy shadow-[0_24px_50px_-20px_rgba(4,12,34,.55)]; }
+}
+
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee > div { animation: slide 36s linear infinite; }
+.marquee:hover > div { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes pop { from { opacity: 0; transform: translateY(10px); } }
+.pop { animation: pop .4s cubic-bezier(.2, .8, .3, 1) backwards; }
+@keyframes grow { from { transform: scaleX(0); } }
+.grow { transform-origin: left; animation: grow .8s cubic-bezier(.2, .8, .3, 1) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+  .marquee > div { width: 100% !important; flex-wrap: wrap; justify-content: center; }
+  .marquee [aria-hidden] { display: none; }
+  .marquee ul { flex-wrap: wrap; justify-content: center; flex-shrink: 1; row-gap: 1rem; }
+}
+
+/* 避免未指定欄寬的 grid 被長內容撐開 */
+@layer base { .grid { grid-template-columns: minmax(0, 1fr); } }
