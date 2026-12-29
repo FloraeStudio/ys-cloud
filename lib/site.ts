@@ -18,5 +18,5 @@ export const NAV = [
   { href: '/', label: '首頁' },
   { href: '/about', label: '公司介紹' },
   { href: '/products', label: '產品與方案' },
-  { href: '/cases', label: '實作劇場' },
+  { href: '/cases', label: '成功案例' },
 ]

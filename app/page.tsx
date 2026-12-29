@@ -27,7 +27,7 @@ export default function Home() {
               <ContactLink className="btn btn-navy short:!py-3">預約免費諮詢<ArrowRight className="size-4" aria-hidden /></ContactLink>
               <Link href="/products" className="btn btn-sun short:!py-3">探索雲端方案<Layers className="size-4" aria-hidden /></Link>
             </div>
-            <Link href="/cases" aria-label="前往實作劇場" className="group mt-auto block w-full max-w-lg space-y-3.5 pt-3 pb-2 short:space-y-2.5 short:pt-1">
+            <Link href="/cases#theater" aria-label="前往實作劇場" className="group mt-auto block w-full max-w-lg space-y-3.5 pt-3 pb-2 short:space-y-2.5 short:pt-1">
               <span className="bubble-1 relative flex w-fit max-w-[92%] items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 short:py-1.5 shadow-soft">
                 <Face who="dai" size={34} />
                 <span className="text-xs leading-relaxed font-semibold text-navy sm:text-sm">「我不會寫程式，也能自己做系統嗎？」</span>
@@ -56,7 +56,7 @@ export default function Home() {
 
       <section className="bg-surface pt-6 pb-16 sm:pb-20 short:pt-4">
         <p className="wrap mb-14 sm:mb-16 flex items-center justify-center gap-2 text-center text-xs font-extrabold tracking-wide text-slate-500 sm:text-sm">
-          <span className="size-2 shrink-0 rounded-full bg-kintone" />全球超過 38,000 家企業信賴的 kintone 雲端生態系<span className="size-2 shrink-0 rounded-full bg-kintone" />
+          <span className="size-2 shrink-0 rounded-full bg-kintone" />全球超過 43,000 家企業信賴的 kintone 雲端生態系<span className="size-2 shrink-0 rounded-full bg-kintone" />
         </p>
         <div className="wrap">
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

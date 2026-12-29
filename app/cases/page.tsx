@@ -1,57 +1,29 @@
 import type { Metadata } from 'next'
+import { CaseGrid } from '@/components/case-grid'
 import { Theater } from '@/components/theater'
-import { CASES } from '@/lib/content'
+import { CASE_FILTERS, CASES } from '@/lib/cases'
 
-export const metadata: Metadata = { title: '成功案例與實作劇場', description: '親手操作 kintone 示範畫面，並了解台灣前川、DAIWA、TOTO 等企業導入前後的差異。' }
+export const metadata: Metadata = { title: '成功案例・實作劇場', description: '以三幕分鏡與互動畫面，看台灣前川、台灣大日本印刷、達暉資訊等企業如何以 kintone 改善流程。' }
 
 export default function Cases() {
-  const measured = CASES.filter((c) => c.metric)
-  const others = CASES.filter((c) => !c.metric)
+  const cards = CASES.map(({ slug, company, ours, tags, impact, hook, image }) => ({ slug, company, ours, tags, impact, hook, image }))
   return (
     <>
-      <section className="deep on-dark">
-        <div className="wrap pt-12 pb-16 sm:pt-16 sm:pb-24">
-          <h1 className="text-3xl leading-tight font-black sm:text-4xl">實作劇場</h1>
-          <p className="mt-4 mb-10 max-w-3xl text-base leading-8">只會使用 Excel 的戴總，如何自己做出公司的系統？歡迎跟著操作一次。</p>
+      <CaseGrid cases={cards} filters={CASE_FILTERS}>
+        <div className="max-w-3xl">
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-extrabold text-navy shadow-xs"><span className="size-2 rounded-full bg-kintone" />kintone 全球突破 43,000 家企業導入</p>
+          <h1 className="text-[min(1.75rem,6.3vw)] leading-[1.4] font-black tracking-[0.02em] sm:text-5xl sm:leading-[1.35] sm:tracking-[0.04em]">不看落落長訪談，<br />直接走進<span className="marker">看得見的轉型劇本</span></h1>
+          <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-relaxed">精選企業導入 kintone 的真實案例。透過<strong>「3 幕實作分鏡」</strong>與<strong>「互動式畫面導覽」</strong>，快速看懂如何擺脫 Excel 地獄、打造順手的雲端流程。</p>
+        </div>
+      </CaseGrid>
+
+      <section id="theater" className="deep on-dark scroll-mt-16 sm:scroll-mt-20">
+        <div className="wrap py-14 sm:py-20">
+          <p className="text-xs font-extrabold tracking-widest text-kintone uppercase">Hands-on Theater</p>
+          <h2 className="mt-2 text-2xl font-black sm:text-3xl">看完別人的故事，換您動手試試</h2>
+          <p className="mt-3 mb-9 max-w-3xl">不會寫程式的戴總，如何自己做出公司的系統？歡迎跟著操作一次。</p>
           <div className="text-ink [&_h3]:!text-navy"><Theater /></div>
           <p className="mt-4 text-sm">劇中人物與公司均為虛構，系統畫面為示意。</p>
-        </div>
-      </section>
-
-      <section className="wrap py-14 sm:py-16">
-        <h2 className="h2">企業導入前後</h2>
-        <div className="mt-10 grid gap-14">
-          {measured.map((c) => (
-            <article key={c.id} className="grid gap-7 border-t-2 border-navy pt-7 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
-              <div>
-                <h3 className="text-3xl font-black">{c.name}</h3>
-                <p className="mt-1 font-bold text-crimson">{c.topic}</p>
-                <p className="mt-4 leading-8">{c.before}</p>
-                <p className="mt-2 leading-8 font-bold text-navy">{c.after}</p>
-                {c.source && <a href={c.source.url} target="_blank" rel="noopener" className="link mt-4 inline-block">{c.source.label}</a>}
-              </div>
-              <div className="self-center">
-                <p className="font-bold text-navy">{c.metric!.label}</p>
-                <div className="mt-4 grid grid-cols-[3.500rem_1fr] items-center gap-x-4 gap-y-3">
-                  <span className="text-sm">導入前</span>
-                  <span className="flex h-16 items-center rounded-r-lg bg-[#c9d5ec] px-5 text-2xl font-black text-navy">{c.metric!.from}</span>
-                  <span className="text-sm font-bold text-navy">導入後</span>
-                  <span className="flex h-16 items-center gap-4"><span className="h-full rounded-r-lg bg-sun" style={{ width: `${Math.max(c.metric!.ratio * 100, 1.5)}%` }} /><strong className="text-3xl font-black whitespace-nowrap text-navy sm:text-4xl">{c.metric!.to}</strong></span>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="mt-16 grid gap-6 md:grid-cols-2">
-          {others.map((c) => (
-            <article key={c.id} className="overflow-hidden rounded-2xl border border-line">
-              <div className="px-6 pt-6 sm:px-8"><h3 className="text-2xl font-black">{c.name}</h3><p className="mt-1 font-bold text-crimson">{c.topic}</p></div>
-              <div className="mt-5 grid h-[calc(100%-6.500rem)] sm:grid-cols-2">
-                <div className="bg-mist px-6 py-6 leading-7 sm:px-8"><p className="mb-2 text-sm font-bold">導入前</p>{c.before}</div>
-                <div className="bg-sun-soft px-6 py-6 leading-7 text-navy sm:px-8"><p className="mb-2 text-sm font-bold">導入後</p>{c.after}{c.source && <a href={c.source.url} target="_blank" rel="noopener" className="link mt-3 block w-fit">{c.source.label}</a>}</div>
-              </div>
-            </article>
-          ))}
         </div>
       </section>
     </>

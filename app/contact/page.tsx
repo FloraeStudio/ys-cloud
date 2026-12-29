@@ -12,7 +12,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
   return (
     <section className="dot-grid bg-surface px-4 py-10 sm:py-16">
       <div className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white p-6 shadow-soft sm:p-8">
-        <ContactForm {...contactDefaults({ product: one('product'), users: users ? Number(users) : undefined, mods: one('mods')?.split(',') })} />
+        <ContactForm {...contactDefaults({ product: one('product'), users: users ? Number(users) : undefined, mods: one('mods')?.split(','), caseName: one('case') })} />
       </div>
     </section>
   )
