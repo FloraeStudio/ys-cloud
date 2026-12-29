@@ -16,8 +16,9 @@ export const MODULES = [
  */
 const photo = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=85`
 export const HERO_SLIDES: { name: string; topic: string; image: string; stock?: boolean; text: string }[] = [
-  { name: '銓智科技有限公司', topic: '系統整合', image: '/cases/islandtek.jpg', text: '以 kintone 整合 CRM、工程、進銷存、庫存與行政表單五大系統，台灣、崑山與泰國共用同一份資料。' },
   { name: '台灣前川', topic: '績效考核', image: photo('1581091226825-a6a2a5aee158'), stock: true, text: '全公司年度考核原本需要 2 週，導入 kintone 後 30 分鐘即可完成。' },
+  { name: '台灣大日本印刷', topic: '費用與差勤申請', image: photo('1497366216548-37526070297c'), stock: true, text: '費用結算表準時提交率從 60%～70% 提升到接近 100%，每月結算縮短 2 天。' },
+  { name: '銓智科技有限公司', topic: '系統整合', image: '/cases/islandtek.jpg', text: '以 kintone 整合 CRM、工程、進銷存、庫存與行政表單五大系統，台灣、崑山與泰國共用同一份資料。' },
   { name: 'DAIWA', topic: '車輛管理', image: photo('1504307651254-35680f356dfd'), stock: true, text: '每月車輛成本報告原本要花半天，導入 kintone 後縮短至 10 分鐘以內。' },
   { name: '強力貿易', topic: '進出貨管理', image: photo('1586528116311-ad8dd3c8310d'), stock: true, text: '採購、訂單與庫存不再手工彙整，營業報告打開就能看到最新數字。' },
   { name: '達暉資訊', topic: '客戶與專案管理', image: photo('1552664730-d307ca884978'), stock: true, text: '上百家客戶與專案資料即時查詢，為部門省下 65% 的時間成本。' },
