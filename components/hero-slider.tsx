@@ -1,6 +1,7 @@
 'use client'
 
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { HERO_SLIDES as slides } from '@/lib/content'
 
@@ -13,6 +14,7 @@ export function HeroSlider() {
   const bar = useRef<HTMLDivElement>(null)
   const elapsed = useRef(0)
   const startX = useRef<number | null>(null)
+  const swiped = useRef(false) // 滑動換頁時不觸發連結
 
   const go = (step: number) => {
     elapsed.current = 0
@@ -42,12 +44,13 @@ export function HeroSlider() {
     <section aria-roledescription="輪播" aria-label="成功案例" className="w-full"
       onPointerEnter={(e) => e.pointerType === 'mouse' && setPaused(true)} onPointerLeave={() => { setPaused(false); startX.current = null }}
       onFocus={(e) => e.target.matches(':focus-visible') && setPaused(true)} onBlur={() => setPaused(false)}>
-      <div className="group relative aspect-[4/3] w-full touch-pan-y cursor-grab overflow-hidden rounded-2xl bg-navy shadow-2xl select-none active:cursor-grabbing sm:aspect-[16/10]"
-        onPointerDown={(e) => { if (!(e.target as Element).closest('button')) startX.current = e.clientX }}
+      <div className="group relative aspect-[4/3] w-full touch-pan-y overflow-hidden rounded-2xl bg-navy shadow-2xl select-none sm:aspect-[16/10]"
+        onPointerDown={(e) => { swiped.current = false; if (!(e.target as Element).closest('button')) startX.current = e.clientX }}
         onPointerUp={(e) => {
           if (startX.current === null) return
           const d = e.clientX - startX.current
           startX.current = null
+          swiped.current = Math.abs(d) > 8
           if (Math.abs(d) > 50) go(d < 0 ? 1 : -1)
         }}>
         <div className="flex h-full w-full transition-transform duration-500 ease-out" style={{ transform: `translateX(-${index * 100}%)` }}>
@@ -57,8 +60,9 @@ export function HeroSlider() {
               <div className="absolute inset-0 bg-linear-to-t from-navy/90 via-navy/35 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
                 <p className="max-w-lg text-base leading-relaxed font-bold drop-shadow-sm sm:text-xl sm:leading-relaxed">{s.text}</p>
-                <p className="mt-3 flex items-center gap-2 text-xs text-slate-200 sm:text-sm"><span className="font-extrabold text-white">{s.name}</span><span className="text-white/40">・</span><span>{s.topic}</span></p>
+                <p className="mt-3 flex items-center gap-2 text-xs text-slate-200 sm:text-sm"><span className="font-extrabold text-white">{s.name}</span><span className="text-white/40">・</span><span>{s.topic}</span><span className="ml-auto inline-flex shrink-0 items-center gap-1 font-extrabold text-kintone">看實作劇場<ArrowRight className="size-3.5" aria-hidden /></span></p>
               </div>
+              <Link href={`/cases/${s.slug}`} draggable={false} tabIndex={i === index ? 0 : -1} aria-label={`${s.name}：看實作劇場`} onClick={(e) => { if (swiped.current) e.preventDefault() }} className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-kintone" />
             </article>
           ))}
         </div>
@@ -68,7 +72,7 @@ export function HeroSlider() {
       <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-slate-200"><div ref={bar} className="h-full rounded-full bg-kintone" style={{ width: 0 }} /></div>
       <div className="mt-2.5 flex items-center justify-between text-xs text-slate-500">
         <button type="button" onClick={() => go(1)} className="inline-flex items-center gap-1.5 font-semibold transition-colors hover:text-navy"><span className="size-1.5 rounded-full bg-kintone" />下一則：{next.name}（{next.topic}）</button>
-        <span className="text-[11px] font-medium">{paused ? '已暫停' : slides[index].stock && '照片為情境示意'}</span>
+        <span className="text-[11px] font-medium">{paused && '已暫停'}</span>
       </div>
     </section>
   )

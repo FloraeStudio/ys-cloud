@@ -10,18 +10,14 @@ export const MODULES = [
   { id: 'coach', name: '顧問陪跑導入服務' },
 ]
 
-/**
- * 首頁成功案例輪播。換成客戶照片：將檔案放入 public/cases/，
- * 把該則的 image 改為 '/cases/檔名.jpg'，並刪除 stock: true（「照片為情境示意」即不再顯示）。
- */
-const photo = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=85`
-export const HERO_SLIDES: { name: string; topic: string; image: string; stock?: boolean; text: string }[] = [
-  { name: '台灣前川', topic: '績效考核', image: '/cases/mayekawa.jpg', text: '全公司年度考核原本需要 2 週，導入 kintone 後 30 分鐘即可完成。' },
-  { name: '台灣大日本印刷', topic: '費用與差勤申請', image: '/cases/dnp.jpg', text: '費用結算表準時提交率從 60%～70% 提升到接近 100%，每月結算縮短 2 天。' },
-  { name: '銓智科技有限公司', topic: '系統整合', image: '/cases/islandtek.jpg', text: '以 kintone 整合 CRM、工程、進銷存、庫存與行政表單五大系統，台灣、崑山與泰國共用同一份資料。' },
-  { name: 'DAIWA', topic: '車輛管理', image: photo('1504307651254-35680f356dfd'), stock: true, text: '每月車輛成本報告原本要花半天，導入 kintone 後縮短至 10 分鐘以內。' },
-  { name: '強力貿易', topic: '進出貨管理', image: photo('1586528116311-ad8dd3c8310d'), stock: true, text: '採購、訂單與庫存不再手工彙整，營業報告打開就能看到最新數字。' },
-  { name: '達暉資訊', topic: '客戶與專案管理', image: photo('1552664730-d307ca884978'), stock: true, text: '上百家客戶與專案資料即時查詢，為部門省下 65% 的時間成本。' },
+/** 首頁成功案例輪播。照片放在 public/cases/，image 填 '/cases/檔名.jpg'；slug 對應 lib/cases.ts，點擊後進入該案例。 */
+export const HERO_SLIDES: { slug: string; name: string; topic: string; image: string; text: string }[] = [
+  { slug: 'mayekawa', name: '台灣前川', topic: '績效考核', image: '/cases/mayekawa.jpg', text: '全公司年度考核原本需要 2 週，導入 kintone 後 30 分鐘即可完成。' },
+  { slug: 'dnp', name: '台灣大日本印刷', topic: '費用與差勤申請', image: '/cases/dnp.jpg', text: '費用結算表準時提交率從 60%～70% 提升到接近 100%，每月結算縮短 2 天。' },
+  { slug: 'islandtek', name: '銓智科技有限公司', topic: '系統整合', image: '/cases/islandtek.jpg', text: '以 kintone 整合 CRM、工程、進銷存、庫存與行政表單五大系統，台灣、崑山與泰國共用同一份資料。' },
+  { slug: 'daiwa', name: 'DAIWA', topic: '車輛管理', image: '/cases/daiwa.jpg', text: '每月車輛成本報告原本要花半天，導入 kintone 後縮短至 10 分鐘以內。' },
+  { slug: 'clt', name: '強力貿易', topic: '進出貨管理', image: '/cases/clt.jpg', text: '採購、訂單與庫存不再手工彙整，營業報告打開就能看到最新數字。' },
+  { slug: 'luster', name: '達暉資訊', topic: '客戶與專案管理', image: '/cases/luster.jpg', text: '上百家客戶與專案資料即時查詢，為部門省下 65% 的時間成本。' },
 ]
 
 export const CLIENTS = ['TOTO', 'DAIWA', '台灣大日本印刷', '台灣前川', '強力貿易', '達暉資訊', '寶傑企業']

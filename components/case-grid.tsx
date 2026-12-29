@@ -50,7 +50,7 @@ export function CaseGrid({ cases, filters, children }: { cases: Card[]; filters:
               </Link>
             ))}
           </div>
-          <p className="mt-8 text-xs leading-6 text-slate-500">標示「威志導入」者由威志集團協助導入，其餘為 kintone 應用案例。部分照片為情境示意。</p>
+          <p className="mt-8 text-xs leading-6 text-slate-500">標示「威志導入」者由威志集團協助導入，其餘為 kintone 應用案例。</p>
         </div>
       </section>
     </>

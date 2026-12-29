@@ -81,7 +81,7 @@ export const CASES: Case[] = [
     slug: 'luster', company: '達暉資訊有限公司', short: '達暉資訊',
     tags: ['#CRM與專案整合'], impact: '省下 65% 時間',
     hook: '約 200 家客戶與專案資料集中管理，成為業務部的生命中樞', pain: '客戶與專案資料散落在不同工具',
-    image: photo('1552664730-d307ca884978'),
+    image: '/cases/luster.jpg',
     acts: {
       before: { scene: '業務部日常', text: '自行開發的簡易 CRM 不敷使用，另外又用了好幾套工具。資料無法統整，只能人工撈取再合併。' },
       solution: { title: '客戶、專案、人員串在一起', text: '以 kintone 建立客戶管理、電子報價單與每日立會應用程式，並與職員管理連動，依部門顯示需要的資料。' },
@@ -173,7 +173,7 @@ export const CASES: Case[] = [
     slug: 'daiwa', company: '株式會社 DAIWA', short: 'DAIWA',
     tags: ['#擺脫Excel地獄'], impact: '半天 → 10 分鐘內',
     hook: '13 個據點、約 200 輛車的資料，不再靠紙本與傳真往返', pain: '多據點資料靠紙本與傳真往返',
-    image: photo('1504307651254-35680f356dfd'),
+    image: '/cases/daiwa.jpg',
     acts: {
       before: { scene: '每月車輛成本報告', text: '從事鷹架事業，車輛在 13 個據點間移動。每月寄出 Excel、確認 13 封回信，再手動更新成本，要花上半天。' },
       solution: { title: '一輛車，一筆紀錄', text: '車輛位置、成本與保險證放在同一筆資料。銀行下載的 CSV 直接匯入，由各部門線上確認收款。' },
@@ -196,7 +196,7 @@ export const CASES: Case[] = [
     slug: 'clt', company: '強力貿易股份有限公司', short: '強力貿易',
     tags: ['#CRM與專案整合', '#擺脫Excel地獄'], impact: '報表不再手動彙整',
     hook: '保留原有 ERP，把詢價、訂單與採購進度整理成看得懂的清單', pain: 'ERP 資料難以分類，報表耗時',
-    image: photo('1586528116311-ad8dd3c8310d'),
+    image: '/cases/clt.jpg',
     acts: {
       before: { scene: '製作銷售報表', text: '使用十多年的 ERP 無法依需求分類。想看某項產品的銷售，得先匯出到 Excel 套公式，常常花上半天，還要再校對。' },
       solution: { title: 'ERP 留著，不足的用 kintone 補', text: '將 ERP 資料與 kintone 結合，自動帶入客戶屬性、地點與負責業務，再依需要篩選與匯出。' },
@@ -242,7 +242,7 @@ export const CASES: Case[] = [
     slug: 'yahweh', company: '雅巍科技股份有限公司', short: '雅巍科技',
     tags: ['#CRM與專案整合'], impact: '客戶資料點選即查',
     hook: '拜訪紀錄與客戶資訊集中管理，業務異動也能順利交接', pain: '客戶資料由業務各自記錄，主管難以掌握',
-    image: photo('1460925895917-afdab827c52f'),
+    image: '/cases/yahweh.jpg',
     acts: {
       before: { scene: '查找客戶資料', text: '客戶資料放在內部主機的共用資料夾，光是找資料就要 30 至 60 分鐘以上。業務離職時，也常出現客戶管理的落差。' },
       solution: { title: '不自己開發，改用現成平台', text: '自行開發 CRM 預估至少要 1 年。評估操作介面、技術支援與資安後，改用 kintone 建立客戶關係管理表單。' },
