@@ -35,7 +35,7 @@ export const CASES: Case[] = [
     slug: 'mayekawa', company: '台灣前川股份有限公司', short: '台灣前川', ours: true,
     tags: ['#電子簽核自動化', '#擺脫Excel地獄'], impact: '考核 2 週 → 30 分鐘',
     hook: '電子簽核與績效考核全面上線，兩年內自行完成約 80 套流程', pain: '簽核費時、年度考核彙整繁重',
-    image: photo('1556761175-b413da4baf72'),
+    image: '/cases/mayekawa.jpg',
     acts: {
       before: { scene: '年度考核季', text: '60 多位同仁，就有 60 多份 Excel 考核表。公式難以理解，只能逐份合計，完成一次年度考核約需 2 週。' },
       solution: { title: '先簽核，再考核', text: '從採購單、請款單、出差報銷等高頻流程開始，由同仁以拖拉方式設計表單，之後再建置規則清楚的績效考核系統。' },
@@ -58,7 +58,7 @@ export const CASES: Case[] = [
     slug: 'dnp', company: '台灣大日本印刷股份有限公司', short: '台灣大日本印刷', ours: true,
     tags: ['#擺脫Excel地獄', '#電子簽核自動化'], impact: '準時提交率近 100%',
     hook: '保留熟悉的 Excel 版面，把差旅、出差與特休申請搬上雲端', pain: '申請與簽核都得回辦公室處理',
-    image: photo('1497366216548-37526070297c'),
+    image: '/cases/dnp.jpg',
     acts: {
       before: { scene: '每月費用結算', text: '約三分之二的同仁經常外出，差旅費與請假卻都用 Excel 申請，必須回辦公室才能填寫與簽核，常常事後才補件。' },
       solution: { title: '從使用者的習慣出發', text: '表單畫面與原本的 Excel 相同，重複欄位自動連結，外幣依當月匯率換算，特休時數也自動計算。' },
