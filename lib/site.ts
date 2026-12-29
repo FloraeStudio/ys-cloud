@@ -12,7 +12,6 @@ export const COMPANY = {
   telHref: 'tel:+886223819711',
   address: '100 台北市中正區襄陽路 9 號 8 樓',
   groupUrl: 'https://www.ys-consulting.com.tw',
-  privacyUrl: 'https://ys-cloud.com.tw/privacy-policy/',
 }
 
 export const NAV = [

@@ -17,7 +17,7 @@ export function Footer() {
         </div>
         <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
           <span>© 2026 {COMPANY.legalName}</span>
-          <a href={COMPANY.privacyUrl} target="_blank" rel="noopener" className="hover:text-kintone">隱私權說明</a>
+          <Link href="/privacy-policy" className="hover:text-kintone">隱私權說明</Link>
         </div>
       </div>
     </footer>
