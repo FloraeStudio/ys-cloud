@@ -30,7 +30,7 @@ export default function Home() {
             <Link href="/cases" aria-label="前往實作劇場" className="group mt-auto block w-full max-w-lg space-y-3.5 pt-3 pb-2 short:space-y-2.5 short:pt-1">
               <span className="bubble-1 relative flex w-fit max-w-[92%] items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 short:py-1.5 shadow-soft">
                 <Face who="dai" size={34} />
-                <span className="text-xs leading-relaxed font-semibold text-navy sm:text-sm">「我只會用 Excel，也能自己做系統嗎？」</span>
+                <span className="text-xs leading-relaxed font-semibold text-navy sm:text-sm">「我不會寫程式，也能自己做系統嗎？」</span>
               </span>
               <span className="bubble-2 relative ml-auto flex w-fit max-w-[92%] items-center gap-3 rounded-2xl border border-[#ffd966] bg-kintone-soft px-4 py-3 short:py-1.5 shadow-xs">
                 <Face who="ou" size={34} />
