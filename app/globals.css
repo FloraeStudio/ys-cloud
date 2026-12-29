@@ -2,6 +2,9 @@
 @import "@fontsource-variable/inter/index.css";
 @import "@fontsource-variable/noto-sans-tc/index.css";
 
+/* 高度較矮的電腦螢幕：首屏需完整容納主視覺與跑馬燈 */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 840px));
+
 @theme {
   --font-sans: "Inter Variable", "Noto Sans TC Variable", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --color-navy: #122653;

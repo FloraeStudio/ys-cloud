@@ -10,27 +10,27 @@ export default function Home() {
   return (
     <>
       <section className="dot-grid border-b border-slate-200/80 bg-surface">
-        <div className="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:gap-12 lg:py-24">
-          <div className="space-y-6">
-            <p className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-extrabold text-navy shadow-xs">
+        <div className="wrap grid items-center gap-8 py-8 lg:grid-cols-2 lg:gap-12 lg:py-10 short:py-[clamp(1rem,calc((100svh-636px)/2),2.5rem)]">
+          <div className="space-y-5 short:space-y-3.5">
+            <p className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-extrabold text-navy shadow-xs short:py-1">
               <span className="size-2 rounded-full bg-crimson" />kintone 原廠授權代理商・企業雲端轉型顧問
             </p>
-            <h1 className="text-4xl leading-[1.2] font-black tracking-[0.06em] sm:text-5xl sm:leading-[1.15]">
+            <h1 className="text-4xl leading-[1.2] font-black tracking-[0.06em] sm:text-5xl sm:leading-[1.15] short:text-[2.5rem]">
               讓企業流程<br /><span className="marker">真正跑起來</span><br />的雲端夥伴
             </h1>
-            <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-relaxed">
+            <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-relaxed short:text-base short:leading-7">
               結合企管顧問思維與敏捷導入陪跑，整合 <strong>kintone</strong>、<strong>LINE WORKS</strong> 與 <strong>Garoon</strong>，告別死板系統與散落表單，讓團隊每天順手協作。
             </p>
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <Link href="/contact" className="btn btn-navy">預約免費諮詢<ArrowRight className="size-4" aria-hidden /></Link>
-              <Link href="/products" className="btn btn-sun">探索雲端方案<Layers className="size-4" aria-hidden /></Link>
+            <div className="flex flex-wrap items-center gap-3.5">
+              <Link href="/contact" className="btn btn-navy short:!py-3">預約免費諮詢<ArrowRight className="size-4" aria-hidden /></Link>
+              <Link href="/products" className="btn btn-sun short:!py-3">探索雲端方案<Layers className="size-4" aria-hidden /></Link>
             </div>
-            <Link href="/cases" aria-label="前往實作劇場" className="group block max-w-lg space-y-4 pt-4">
-              <span className="bubble-1 relative flex w-fit max-w-[92%] items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-soft">
+            <Link href="/cases" aria-label="前往實作劇場" className="group block max-w-lg space-y-3.5 pt-2 short:space-y-2.5 short:pt-1">
+              <span className="bubble-1 relative flex w-fit max-w-[92%] items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 short:py-1.5 shadow-soft">
                 <Face who="dai" size={34} />
                 <span className="text-xs leading-relaxed font-semibold text-navy sm:text-sm">「我只會用 Excel，也能自己做系統嗎？」</span>
               </span>
-              <span className="bubble-2 relative ml-auto flex w-fit max-w-[92%] items-center gap-3 rounded-2xl border border-[#ffd966] bg-kintone-soft px-4 py-3.5 shadow-xs">
+              <span className="bubble-2 relative ml-auto flex w-fit max-w-[92%] items-center gap-3 rounded-2xl border border-[#ffd966] bg-kintone-soft px-4 py-3 short:py-1.5 shadow-xs">
                 <Face who="ou" size={34} />
                 <span className="text-xs leading-relaxed font-bold text-navy sm:text-sm">「可以，用拖放的就好。」<span className="ml-1 whitespace-nowrap text-crimson group-hover:underline">看實作劇場</span></span>
               </span>
@@ -40,10 +40,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-label="kintone 導入企業" className="overflow-hidden border-b border-slate-200 bg-white py-9">
-        <p className="wrap mb-6 flex items-center justify-center gap-2 text-center text-xs font-extrabold tracking-wide text-slate-500 sm:text-sm">
-          <span className="size-2 shrink-0 rounded-full bg-kintone" />全球超過 38,000 家企業信賴的 kintone 雲端生態系<span className="size-2 shrink-0 rounded-full bg-kintone" />
-        </p>
+      <section aria-label="kintone 導入企業" className="overflow-hidden border-b border-slate-200 bg-white py-6 short:py-[clamp(1rem,calc((100svh-636px)/2),2.5rem)]">
         <div className="marquee">
           <div className="flex w-max">
             {[0, 1, 2, 3].map((k) => (
@@ -53,6 +50,9 @@ export default function Home() {
             ))}
           </div>
         </div>
+        <p className="wrap mt-4 short:mt-2.5 flex items-center justify-center gap-2 text-center text-xs font-extrabold tracking-wide text-slate-500 sm:text-sm">
+          <span className="size-2 shrink-0 rounded-full bg-kintone" />全球超過 38,000 家企業信賴的 kintone 雲端生態系<span className="size-2 shrink-0 rounded-full bg-kintone" />
+        </p>
       </section>
 
       <section className="bg-surface py-16 sm:py-20">
