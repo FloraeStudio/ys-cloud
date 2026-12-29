@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { SectionNav } from '@/components/section-nav'
-import { ContactBand, PageHead } from '@/components/ui'
+import { PageHead } from '@/components/ui'
 import { GROUP, HISTORY, MEDIA } from '@/lib/content'
 
 export const metadata: Metadata = { title: '公司介紹', description: '威志雲端為威志集團旗下公司，2022 年成立，專責台灣企業的 kintone、Garoon 等雲端服務。' }
@@ -11,15 +11,15 @@ const sec = 'scroll-mt-32 lg:scroll-mt-36'
 export default function About() {
   return (
     <>
-      <PageHead title="公司介紹">威志雲端承襲威志集團近三十年的企業顧問經驗，協助台灣企業以合適的雲端工具改善每日工作。</PageHead>
+      <PageHead eyebrow="About Us" title="公司介紹｜認識威志雲端">威志雲端承襲威志集團近三十年的企業顧問經驗，協助台灣企業以合適的雲端工具改善每日工作。</PageHead>
       <SectionNav items={items} label="公司介紹段落" />
 
       <section id="story" className={sec}>
-        <div className="wrap grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+        <div className="wrap grid gap-12 py-14 sm:py-16 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
           <div>
-            <h2 className="text-3xl leading-[1.55] font-black sm:text-[2.75rem] sm:leading-[1.5]">系統不是買來就結束，<br /><span className="marker">每天都有人在用</span><br />才算完成。</h2>
+            <h2 className="text-3xl leading-[1.55] font-black sm:text-4xl sm:leading-[1.5]">系統不是買來就結束，<br /><span className="marker">每天都有人在用</span><br />才算完成。</h2>
           </div>
-          <div className="grid content-center gap-5 text-[17px] leading-8">
+          <div className="grid content-center gap-5 text-base leading-8">
             <p>許多企業導入系統後，才發現操作彈性不足，修改又需另外委外。我們選擇代理 kintone，因為熟悉工作的人就能自行調整。</p>
             <p>威志雲端先與您一起找出最花時間的環節，再設計表單與流程，並陪同團隊上線。需求改變時，系統也跟著調整。</p>
             <p className="font-bold text-navy">專業、安心、服務，是我們對每一家企業的承諾。</p>
@@ -28,7 +28,7 @@ export default function About() {
       </section>
 
       <section id="history" className={`${sec} bg-mist`}>
-        <div className="wrap grid gap-14 py-16 sm:py-24 lg:grid-cols-2 lg:gap-20">
+        <div className="wrap grid gap-14 py-14 sm:py-16 lg:grid-cols-2 lg:gap-20">
           <div>
             <h2 className="h2">集團組織</h2>
             <div className="mt-9 rounded-xl bg-navy px-6 py-5 text-center text-lg font-black text-white">威志集團<span className="block text-sm font-semibold text-[#c3cfe6]">Y&#39;s Consulting Group</span></div>
@@ -57,7 +57,7 @@ export default function About() {
       </section>
 
       <section id="system" className={sec}>
-        <div className="wrap py-16 sm:py-24">
+        <div className="wrap py-14 sm:py-16">
           <h2 className="h2">內部制度</h2>
           <p className="mt-4 max-w-2xl leading-8">推薦給客戶的做法，我們先在自己的公司實行。</p>
           <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
@@ -77,7 +77,7 @@ export default function About() {
       </section>
 
       <section id="media" className={`${sec} bg-mist`}>
-        <div className="wrap py-16 sm:py-24">
+        <div className="wrap py-14 sm:py-16">
           <h2 className="h2">媒體報導</h2>
           <ul className="mt-9 border-b border-line">
             {MEDIA.map((m) => (
@@ -92,7 +92,6 @@ export default function About() {
           </ul>
         </div>
       </section>
-      <ContactBand />
     </>
   )
 }

@@ -1,90 +1,76 @@
+import { ArrowRight, Building2, Check, ClipboardCheck, Smartphone } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Calculator } from '@/components/calculator'
-import { SectionNav } from '@/components/section-nav'
-import { ContactBand, WindowBar } from '@/components/ui'
+import { PageHead } from '@/components/ui'
 
 export const metadata: Metadata = { title: '產品與方案', description: 'kintone 標準版每人每月 NT$525（未稅），最少 5 人。另提供 LINE WORKS、Garoon 與人事評價雲端系統導入服務。' }
 
-const items = [{ id: 'kintone', label: 'kintone' }, { id: 'lineworks', label: 'LINE WORKS' }, { id: 'garoon', label: 'Garoon' }, { id: 'hr', label: '人事評價' }]
-const sec = 'scroll-mt-32 lg:scroll-mt-36'
-
-function Product({ id, name, lead, points, price, cta, flip, children }: { id: string; name: string; lead: string; points: string[]; price?: string; cta: string; flip?: boolean; children: React.ReactNode }) {
-  return (
-    <section id={id} className={`${sec} ${flip ? 'bg-mist' : ''}`}>
-      <div className="wrap grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:gap-20">
-        <div className={flip ? 'lg:order-2' : ''}>
-          <h2 className="text-4xl font-black sm:text-5xl">{name}</h2>
-          <p className="mt-5 text-[17px] leading-8">{lead}</p>
-          <ul className="mt-6 grid gap-3">
-            {points.map((p) => <li key={p} className="flex gap-3 leading-7"><span className="mt-2 size-3 shrink-0 bg-sun" aria-hidden="true" />{p}</li>)}
-          </ul>
-          {price && <p className="mt-7 border-l-4 border-navy pl-4 font-bold text-navy">{price}</p>}
-          <Link href={`/contact?product=${id}`} className="btn btn-navy mt-8">{cta}</Link>
-        </div>
-        <div aria-hidden="true">{children}</div>
-      </div>
-    </section>
-  )
-}
+const card = 'flex scroll-mt-28 flex-col justify-between rounded-3xl border border-slate-200 bg-white p-8 shadow-xs'
+const tag = 'mb-4 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-extrabold'
+const text = 'mt-3 text-sm leading-relaxed text-slate-600 sm:text-base'
+const cta = 'btn btn-navy mt-8 self-start !py-3 !font-bold !shadow-none'
 
 export default function Products() {
   return (
     <>
-      <h1 className="sr-only">產品與方案</h1>
-      <SectionNav items={items} label="產品" />
-      <section id="kintone" className={`deep on-dark ${sec}`}>
-        <div className="wrap grid gap-12 py-14 sm:py-20 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-          <div className="lg:pt-6">
-            <h2 className="text-5xl font-black sm:text-6xl">kintone</h2>
-            <p className="mt-5 text-2xl leading-relaxed font-bold text-sun">不寫程式，也能做出公司需要的系統</p>
-            <p className="mt-5 leading-8">以拖放欄位建立應用程式，資料、討論與簽核都留在同一筆紀錄。全球已有超過 38,000 家企業導入。</p>
-            <ul className="mt-8 grid gap-px overflow-hidden rounded-xl bg-white/20 sm:grid-cols-2">
-              {[['業務', '客戶、報價與專案進度'], ['客服', '諮詢與維修紀錄'], ['採購', '請購、訂單與庫存'], ['人事總務', '請假、出差與費用申請'], ['管理階層', '業績與進度圖表'], ['資訊', '設備管理與系統串接']].map(([a, b]) => (
-                <li key={a} className="bg-navy p-5"><strong className="block text-lg text-white">{a}</strong><span className="text-[15px]">{b}</span></li>
-              ))}
-            </ul>
-            <p className="mt-6 leading-7">提供 100 種以上的應用程式範本，手機與電腦皆可使用。</p>
-          </div>
-          <Calculator />
-        </div>
-      </section>
-
-      <Product id="lineworks" name="LINE WORKS" lead="介面與 LINE 相近，同仁不需重新學習，公司則能統一管理帳號與訊息。" points={['查看訊息的已讀與未讀名單', '經管理員允許後，可與客戶的 LINE 直接聯繫', '訊息、行事曆、公告與雲端硬碟集中在一個 App']} cta="洽詢 LINE WORKS">
-        <div className="mx-auto max-w-sm rounded-[2rem] bg-navy p-3 shadow-2xl">
-          <div className="overflow-hidden rounded-[1.4rem] bg-mist text-[15px]">
-            <p className="bg-white px-5 py-4 font-black text-navy">門市營運群組 <span className="font-semibold text-ink">16</span></p>
-            <div className="grid gap-4 px-4 py-6">
-              <p className="w-fit max-w-[80%] rounded-2xl rounded-tl-none bg-white px-4 py-3">明日起適用新的活動價格，請各店更新標示。</p>
-              <p className="flex items-end justify-end gap-2"><span className="text-xs">已讀 15</span><span className="rounded-2xl rounded-tr-none bg-sun px-4 py-3 font-bold text-navy">信義店已更新</span></p>
-              <div className="rounded-xl bg-white p-4"><p className="font-bold text-navy">已讀 15　<span className="text-crimson">未讀 1</span></p><p className="mt-3 h-2 rounded-full bg-line"><span className="block h-full w-[94%] rounded-full bg-navy" /></p></div>
+      <PageHead eyebrow="Products & Pricing" title="產品與方案｜企業雲端協作組合">以 kintone 為核心，結合 LINE WORKS 與 Garoon，透過彈性累計式方案打造最適合的數位工作流。</PageHead>
+      <section className="bg-surface py-12 sm:py-16">
+        <div className="wrap space-y-8">
+          <div id="kintone" className="mb-16 scroll-mt-28 overflow-hidden rounded-3xl border-2 border-kintone bg-white shadow-soft">
+            <div className="grid lg:grid-cols-12">
+              <div className="flex flex-col justify-between bg-navy p-7 text-white sm:p-10 lg:col-span-5">
+                <div>
+                  <span className="mb-4 inline-flex rounded-full bg-kintone px-3 py-1 text-xs font-extrabold text-navy">★ 主力核心平台</span>
+                  <h2 className="text-3xl font-black !text-kintone">kintone</h2>
+                  <p className="mt-1 font-semibold text-slate-200">無程式碼企業專屬業務系統</p>
+                  <p className="mt-5 text-sm leading-relaxed text-slate-300">拖拉即可建立客戶管理、專案進度、請採購與報修系統，取代散落的 Excel 與紙本表單，讓團隊協作透明即時。</p>
+                  <ul className="mt-6 space-y-3 text-sm text-slate-100">
+                    {[<><strong>採累計式方案</strong>：隨企業成長彈性疊加模組</>, '每筆資料皆可進行跨部門討論串追蹤', '豐富外掛與 API，可串接 ERP 與 LINE'].map((t, i) => (
+                      <li key={i} className="flex items-start gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-kintone" aria-hidden /><span>{t}</span></li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-8 space-y-2.5 border-t border-white/15 pt-6">
+                  <p className="text-[11px] font-bold tracking-wider text-slate-400">適用部門</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {['業務', '客服', '採購', '人事總務', '製造', '資訊'].map((d) => <li key={d} className="rounded-xl border border-white/15 bg-white/10 px-3.5 py-2 text-xs font-bold">{d}</li>)}
+                  </ul>
+                </div>
+              </div>
+              <div className="lg:col-span-7"><Calculator /></div>
             </div>
           </div>
-        </div>
-      </Product>
 
-      <Product flip id="garoon" name="Garoon" lead="將行程、公告、檔案與申請批准整合在同一個企業入口，適合部門較多、需要統一資訊的組織。" points={['跨部門查看行程並預約會議室', '全公司公告與檔案集中保存', '申請批准流程電子化', '支援中文、英文與日文']} price="每人每年 NT$4,560（未稅），最少 10 人" cta="洽詢 Garoon">
-        <div className="window"><WindowBar>行程</WindowBar>
-          <div className="grid grid-cols-[3.500rem_repeat(5,1fr)] text-center text-xs font-bold sm:text-sm">
-            {['', '一', '二', '三', '四', '五'].map((d, i) => <span key={i} className="border-b border-line py-3">{d}</span>)}
-            {[['業務', 1, 0, 2, 0, 1], ['工程', 0, 3, 3, 0, 0], ['管理', 2, 0, 0, 1, 0], ['總經理', 0, 1, 0, 2, 3]].map(([n, ...c]) => [
-              <span key={n} className="border-b border-line py-5">{n}</span>,
-              ...c.map((v, i) => <span key={`${n}${i}`} className="border-b border-l border-line p-1.5">{v !== 0 && <span className={`grid h-full place-items-center rounded-md ${['', 'bg-navy text-white', 'bg-sun', 'bg-[#C9D5EC]'][v as number]}`}>{['', '會議', '拜訪', '現場'][v as number]}</span>}</span>),
-            ])}
+          <div className="grid gap-8 lg:grid-cols-2">
+            <article id="lineworks" className={card}>
+              <div>
+                <span className={`${tag} border-emerald-200 bg-emerald-50 text-emerald-700`}><Smartphone className="size-3.5" aria-hidden />企業行動通訊</span>
+                <h2 className="text-3xl font-black">LINE WORKS</h2>
+                <p className={text}>保留熟悉的 LINE 介面，補齊企業必備的資安權限、組織通訊錄、已讀名單追蹤與雲端硬碟，公私徹底分流。</p>
+              </div>
+              <Link href="/contact?product=lineworks" className={cta}>洽詢 LINE WORKS<ArrowRight className="size-4" aria-hidden /></Link>
+            </article>
+            <article id="garoon" className={card}>
+              <div>
+                <span className={`${tag} border-sky-200 bg-sky-50 text-navy`}><Building2 className="size-3.5" aria-hidden />跨部門入口網</span>
+                <h2 className="text-3xl font-black">Garoon</h2>
+                <p className={text}>適合部門較多的企業，集中管理全員佈告欄、主管行程與多層級電子簽核。每人每年 NT$ 4,560（未稅），最少 10 人。</p>
+              </div>
+              <Link href="/contact?product=garoon" className={cta}>規劃 Garoon 藍圖<ArrowRight className="size-4" aria-hidden /></Link>
+            </article>
           </div>
-        </div>
-      </Product>
 
-      <Product id="hr" name="人事評價雲端系統" lead="從人事制度規劃、建立到實際運用，提供一站式服務，讓評價標準清楚、過程有紀錄。" points={['評價表分發與多人同時評價', '支援絕對評價、相對評價與目標管理（MBO）', '已導入 200 家以上企業']} cta="洽詢人事評價系統">
-        <div className="window"><WindowBar>評價表</WindowBar>
-          <div className="grid gap-6 p-6 sm:p-8">
-            {[['目標達成', 4], ['專業能力', 5], ['團隊合作', 4], ['改善提案', 3]].map(([n, v]) => (
-              <div key={n} className="flex items-center justify-between gap-4 font-bold"><span>{n}</span><span className="flex gap-1.5">{[1, 2, 3, 4, 5].map((k) => <span key={k} className={`h-7 w-7 rounded sm:w-11 ${k <= (v as number) ? 'bg-navy' : 'bg-line'}`} />)}</span></div>
-            ))}
-          </div>
+          <article id="hr" className={`${card} lg:flex-row lg:items-center lg:gap-12`}>
+            <div>
+              <span className={`${tag} border-kintone/60 bg-kintone-soft text-navy`}><ClipboardCheck className="size-3.5" aria-hidden />人事制度</span>
+              <h2 className="text-3xl font-black">人事評價雲端系統</h2>
+              <p className={text}>從人事制度規劃、建立到實際運用的一站式服務，支援評價表分發、多人同時評價與目標管理（MBO）。</p>
+            </div>
+            <Link href="/contact?product=hr" className={`${cta} shrink-0 lg:mt-0 lg:self-center`}>洽詢人事評價<ArrowRight className="size-4" aria-hidden /></Link>
+          </article>
         </div>
-      </Product>
-      <ContactBand title="先與顧問討論適合的工具" />
+      </section>
     </>
   )
 }

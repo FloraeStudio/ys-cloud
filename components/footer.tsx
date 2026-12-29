@@ -1,29 +1,25 @@
 import Link from 'next/link'
-import { COMPANY, NAV, SITE_NAME } from '@/lib/site'
+import { COMPANY, NAV } from '@/lib/site'
 
 export function Footer() {
   return (
-    <footer className="bg-navy-dark text-[#c3cfe6]">
-      <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <div className="flex items-center gap-3">
-            <img src="/logo-mark-white.svg" alt="" width={40} height={45} className="h-11 w-auto" />
-            <p className="text-xl font-black tracking-wide text-white">{SITE_NAME}</p>
+    <footer className="border-t border-white/10 bg-navy text-white">
+      <div className="wrap py-12">
+        <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+          <div>
+            <p className="text-lg font-black">威志雲端 Y&#39;s Cloud</p>
+            <p className="mt-1 text-xs text-slate-300">Y&#39;s Consulting Group｜企業雲端協作與數位轉型陪跑顧問</p>
+            <p className="mt-3 text-xs leading-6 text-slate-300"><a href={COMPANY.telHref} className="hover:text-kintone">{COMPANY.tel}</a><br className="sm:hidden" /><span className="mx-2 hidden text-white/30 sm:inline">|</span>{COMPANY.address}</p>
           </div>
-          <p className="mt-5 max-w-sm text-sm leading-7">威志集團（Y&#39;s Consulting Group）旗下，專責台灣企業的雲端服務。</p>
+          <nav aria-label="頁尾導覽" className="flex flex-wrap items-center gap-5 text-xs font-bold text-slate-300 sm:text-sm">
+            {NAV.map((n) => <Link key={n.href} href={n.href} className="transition-colors hover:text-kintone">{n.label}</Link>)}
+          </nav>
         </div>
-        <nav aria-label="頁尾導覽" className="grid content-start gap-1 text-sm">
-          {NAV.map((n) => <Link key={n.href} href={n.href} className="w-fit py-1.5 hover:text-white">{n.label}</Link>)}
-        </nav>
-        <address className="grid content-start gap-1 text-sm not-italic">
-          <span className="py-1.5">{COMPANY.legalName}</span>
-          <a href={COMPANY.telHref} className="w-fit py-1.5 hover:text-white">{COMPANY.tel}</a>
-          <span className="py-1.5">{COMPANY.address}</span>
-          <a href={COMPANY.groupUrl} target="_blank" rel="noopener" className="w-fit py-1.5 hover:text-white">威志集團網站</a>
-          <a href={COMPANY.privacyUrl} target="_blank" rel="noopener" className="w-fit py-1.5 hover:text-white">隱私權說明</a>
-        </address>
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
+          <span>© 2026 {COMPANY.legalName}</span>
+          <a href={COMPANY.privacyUrl} target="_blank" rel="noopener" className="hover:text-kintone">隱私權說明</a>
+        </div>
       </div>
-      <div className="wrap"><p className="border-t border-white/10 py-6 text-xs">© 2026 {COMPANY.legalName}</p></div>
     </footer>
   )
 }

@@ -1,29 +1,10 @@
-import Link from 'next/link'
-import { COMPANY } from '@/lib/site'
-
-export function PageHead({ title, children }: { title: string; children: React.ReactNode }) {
+export function PageHead({ eyebrow, title, children }: { eyebrow: string; title: string; children: React.ReactNode }) {
   return (
     <section className="deep on-dark">
-      <div className="wrap py-14 sm:py-20">
-        <h1 className="text-4xl leading-tight font-black sm:text-5xl">{title}</h1>
-        <p className="mt-5 max-w-2xl text-[17px] leading-8">{children}</p>
-      </div>
-    </section>
-  )
-}
-
-export function ContactBand({ title = '從最花時間的流程開始' }: { title?: string }) {
-  return (
-    <section className="bg-sun">
-      <div className="wrap flex flex-col gap-7 py-14 md:flex-row md:items-center md:justify-between">
-        <div>
-          <h2 className="h2">{title}</h2>
-          <p className="mt-3 text-navy">由顧問協助釐清需求，並可申請 kintone 免費試用。</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
-          <Link href="/contact" className="btn btn-navy">預約免費諮詢</Link>
-          <a href={COMPANY.telHref} className="text-xl font-black text-navy">{COMPANY.tel}</a>
-        </div>
+      <div className="wrap py-14 sm:py-16">
+        <p className="text-xs font-extrabold tracking-widest text-kintone uppercase">{eyebrow}</p>
+        <h1 className="mt-2 text-3xl font-black sm:text-4xl">{title}</h1>
+        <p className="mt-2 max-w-2xl">{children}</p>
       </div>
     </section>
   )

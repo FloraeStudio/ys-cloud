@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { Theater } from '@/components/theater'
-import { ContactBand } from '@/components/ui'
 import { CASES } from '@/lib/content'
 
 export const metadata: Metadata = { title: '成功案例與實作劇場', description: '親手操作 kintone 示範畫面，並了解台灣前川、DAIWA、TOTO 等企業導入前後的差異。' }
@@ -12,14 +11,14 @@ export default function Cases() {
     <>
       <section className="deep on-dark">
         <div className="wrap pt-12 pb-16 sm:pt-16 sm:pb-24">
-          <h1 className="text-4xl leading-tight font-black sm:text-5xl">實作劇場</h1>
-          <p className="mt-4 mb-10 max-w-3xl text-[17px] leading-8">只會使用 Excel 的戴總，如何自己做出公司的系統？歡迎跟著操作一次。</p>
+          <h1 className="text-3xl leading-tight font-black sm:text-4xl">實作劇場</h1>
+          <p className="mt-4 mb-10 max-w-3xl text-base leading-8">只會使用 Excel 的戴總，如何自己做出公司的系統？歡迎跟著操作一次。</p>
           <div className="text-ink [&_h3]:!text-navy"><Theater /></div>
           <p className="mt-4 text-sm">劇中人物與公司均為虛構，系統畫面為示意。</p>
         </div>
       </section>
 
-      <section className="wrap py-16 sm:py-24">
+      <section className="wrap py-14 sm:py-16">
         <h2 className="h2">企業導入前後</h2>
         <div className="mt-10 grid gap-14">
           {measured.map((c) => (
@@ -55,7 +54,6 @@ export default function Cases() {
           ))}
         </div>
       </section>
-      <ContactBand />
     </>
   )
 }

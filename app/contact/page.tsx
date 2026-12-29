@@ -18,8 +18,8 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
     <section className="bg-mist">
       <div className="wrap grid gap-10 py-12 sm:py-20 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
         <div>
-          <h1 className="text-4xl leading-tight font-black sm:text-5xl">預約免費諮詢</h1>
-          <p className="mt-5 text-[17px] leading-8">請告訴我們目前最花時間的流程，由顧問與您討論合適的做法。</p>
+          <h1 className="text-3xl leading-tight font-black sm:text-4xl">預約免費諮詢</h1>
+          <p className="mt-5 text-base leading-8">請告訴我們目前最花時間的流程，由顧問與您討論合適的做法。</p>
           <dl className="mt-8 grid gap-5 border-t border-line pt-7">
             <div><dt className="text-sm">電話</dt><dd><a href={COMPANY.telHref} className="text-2xl font-black text-navy">{COMPANY.tel}</a></dd></div>
             <div><dt className="text-sm">地址</dt><dd className="font-bold text-navy">{COMPANY.address}</dd></div>
