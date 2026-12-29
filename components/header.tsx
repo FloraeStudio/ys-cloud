@@ -19,7 +19,7 @@ export function Header() {
           <img src="/logo-tile.svg" alt="" width={44} height={44} className="size-10 rounded-xl shadow-navy sm:size-11" />
           <span className="leading-tight">
             <span className="block text-sm font-black text-navy transition-colors group-hover:text-crimson sm:text-base">{SITE_NAME}</span>
-            <span className="block text-[10px] font-bold tracking-wider text-slate-500 sm:text-[11px]">Y&#39;s Consulting Group</span>
+            <span className="block text-[10px] font-bold tracking-wider text-slate-500 sm:text-[11px]">Y&#39;s Cloud</span>
           </span>
         </Link>
 

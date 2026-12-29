@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <>
       <section className="dot-grid border-b border-slate-200/80 bg-surface">
-        <div className="wrap grid gap-8 py-8 lg:min-h-[min(calc(100svh-13.25rem),40rem)] lg:grid-cols-2 lg:gap-12 lg:py-10 short:py-[clamp(1rem,calc((100svh-600px)/4),2.25rem)]">
+        <div className="wrap grid gap-8 py-8 lg:min-h-[min(calc(100svh-13.25rem),43rem)] short:min-h-[calc(100svh-12.25rem)] lg:grid-cols-2 lg:gap-12 lg:pt-14 lg:pb-10 short:pt-[clamp(1rem,calc((100svh-600px)*0.38),3.25rem)] short:pb-[clamp(1rem,calc((100svh-600px)/4),2.25rem)]">
           <div className="flex flex-col items-start gap-5 short:gap-3.5">
             <p className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-extrabold text-navy shadow-xs short:py-1">
               <span className="size-2 rounded-full bg-crimson" />kintone 原廠授權代理商・企業雲端轉型顧問
